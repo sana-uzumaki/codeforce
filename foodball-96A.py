@@ -12,16 +12,15 @@
 #     print("NO")
 
 s = input()
-last = s[0]
-flag = True
-curW = 0
-for i in s:
-    if i != last:
-        last = i
-        curW = 1
+res = 0
+cur = 1
+n = len(s)
+prev = s[0]
+for i in range(1,n):
+    if prev == s[i]:
+        cur += 1
     else:
-        curW += 1
-    if curW >= 7:
-        flag = False
-        break
-print("NO" if flag else "YES")
+        cur = 1
+        prev = s[i]
+    res = max(res, cur)
+print("YES" if res >= 7 else "NO")
